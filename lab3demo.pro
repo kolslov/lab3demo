@@ -4,4 +4,8 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
-        main.c
+        main.c \
+        sortmass.cpp
+
+HEADERS += \
+    sortmass.h

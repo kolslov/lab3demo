@@ -1,0 +1,12 @@
+#ifndef SORTMASS_H
+#define SORTMASS_H
+
+#include <stddef.h> //size_t
+
+void SimpleSort(int *mas, size_t size);
+void ExchangeSort(int *mas, size_t size);
+void InsertionSort(int *mas, size_t size);
+void MassSort(int *mas, size_t size);
+//void MergeSort(void);
+
+#endif // SORTMASS_H
