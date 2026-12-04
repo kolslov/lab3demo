@@ -1,38 +1,40 @@
 #include <stdio.h>
 #include "sortmass.h"
 
+int *createmass(void);//создать массив/список
+
 int main()//функции сортировки массивов
 {
-    const int n = 100;//инициализация макс размер массива
-    int i, j, k, size, Mass[n];//объявляем переменные для индексов массива и сам массив
-    //size для записи размера
-    printf_s("Write down the size of Mass, max size: %d\n", n);//введем размер массива
-    if (scanf_s("%d", &size) != 1 || size < 0 || size > n) {
-        printf_s("Incorrect input");
-        return 1;//завершаем программу
+    printf("Type number of function name:\n"
+           "[1] - S1mpleSort\n"
+           "[2] - ExchangeSort\n"
+           "[3] - InsertionSort\n"
+           "[4] - SelectionSort\n"
+           "[5] - MergeSort\n");
+    int typesort;
+    if (scanf_s("%d", &typesort) != 1) {
+        printf("Incorrect input");
+        return 1;
     }
-    printf_s("Write down elements for Mass (integers)\n");//введем элементы массива
-    for (i = 0; i < size; i++) {
-        scanf_s("%d", &Mass[i]);
+    int *createmass(void);
+    //if createmass != NULL;//выбор функции сортировки
+    if (typesort == 1) {
+        //void SimpleSort(int *createmass, size);
     }
-    //int elemindex = size - 1;
-    for (j = 0; j < (size - 1); j++) {//индекс 1го элемента пары, далее - элемент,
-        //на место которого встанет минимальный элемент всего списка начиная с начала неупорядоченного массива
-        k = j;//новая переменная хранит номер минимального элемента
-        for (i = j + 1; i <= (size - 1); i++) {//номер 2го элемента пары, далее - следующий элемент
-            //массива либо следующий после k-го
-            if (Mass[k] > Mass[i]) k = i;//запоминаем номер минимального после сравнения
-        }
-        int z = Mass[j];//обменяем местами по индексу j-й минимальный элемент всего списка с k-м
-        //если k-й не был j-м иначе ничего не поменяется - список был упорядочен от 0 до j+1
-        Mass[j] = Mass[k]; Mass[k] = z;
+    if (typesort == 2) {
+        //void ExchangeSort(int *createmass, size);
     }
-    printf_s("Answer: ");
-    for (i = 0; i <= (size - 1); i++) {
-        printf_s("%d ", Mass[i]);
+    if (typesort == 3) {
+        //void InsertionSort(int *createmass, size);
+    }
+    if (typesort == 4) {
+        //void SelectionSort(int *createmass, size);
+    }
+    if (typesort == 5) {
+        //void MergeSort(int *createmass, size);
     }
 }
 
-//тесты
-//упорядочен 1 2 3 4 5 > 1 2 3 4 5
-//неупорядочен 5 4 3 2 1 > 1 2 3 4 5
+int *createmass(void){
+    return NULL;
+}
