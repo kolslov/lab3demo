@@ -1,10 +1,27 @@
 #include <stdio.h>
 #include "sortmass.h"
 
-int *createmass(void);//создать массив/список
+//int *createmass(void);//создать массив/список
 
-int main()//функции сортировки массивов
+int main()//функции сортировки статических массивов
 {
+    //Ввод массива
+    const int n = 100;//размер - целочисленная константа
+    int size, Mass[n];//инициализация массива, элементы массива соответствуют объявленному типу (int)
+    //массив хранит n нулей
+    //размер массива заданный пользователем
+    printf_s("Write down the size of Mass, current max_size: %d\n", n);
+    if (scanf_s("%d", &size) != 1 || n < 0 || n > size) {
+        printf_s("Incorrect input");
+        return 1;//завершаем код (не использовать else)
+    }
+    printf_s("Write down mass elements - integers splitting with Enter\n");
+    int i = 0;//инициализация счетчика порядкового номера массива
+    for (i; i < size; i++){
+        scanf_s("%d", &Mass[i]);//проблема Enter при \n
+    }
+
+    //Выбор функции сортировки
     printf("Type number of function name:\n"
            "[1] - S1mpleSort\n"
            "[2] - ExchangeSort\n"
@@ -16,10 +33,11 @@ int main()//функции сортировки массивов
         printf("Incorrect input");
         return 1;
     }
-    int *createmass(void);
+    int *ptr = Mass;
+    //int *createmass(void);
     //if createmass != NULL;//выбор функции сортировки
     if (typesort == 1) {
-        //void SimpleSort(int *createmass, size);
+        void SimpleSort(ptr, size);
     }
     if (typesort == 2) {
         //void ExchangeSort(int *createmass, size);
@@ -33,8 +51,10 @@ int main()//функции сортировки массивов
     if (typesort == 5) {
         //void MergeSort(int *createmass, size);
     }
+
+    //Вывод отсортированного массива
 }
 
-int *createmass(void){
-    return NULL;
-}
+//int *createmass(void){//для динамических списков
+//    return NULL;
+//}
