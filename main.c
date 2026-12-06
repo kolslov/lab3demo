@@ -11,13 +11,13 @@ int main()//функции сортировки статических масс�
     //массив хранит n нулей
     //размер массива заданный пользователем
     printf_s("Write down the size of Mass, current max_size: %d\n", n);
-    if (scanf_s("%d", &size) != 1 || n < 0 || n > size) {
+    if (scanf_s("%d", &size) != 1 || size <= 0 || size > n) {
         printf_s("Incorrect input");
         return 1;//завершаем код (не использовать else)
     }
     printf_s("Write down mass elements - integers splitting with Enter\n");
     int i = 0;//инициализация счетчика порядкового номера массива
-    for (i; i < size; i++){
+    for (; i < size; i++){//блок инициализации можно пропустить
         scanf_s("%d", &Mass[i]);//проблема Enter при \n
     }
 
@@ -37,22 +37,27 @@ int main()//функции сортировки статических масс�
     //int *createmass(void);
     //if createmass != NULL;//выбор функции сортировки
     if (typesort == 1) {
-        void SimpleSort(ptr, size);
+        SimpleSort(ptr, size);//при вызове функции ее и тип аргументов не указывать
     }
-    if (typesort == 2) {
-        //void ExchangeSort(int *createmass, size);
-    }
-    if (typesort == 3) {
-        //void InsertionSort(int *createmass, size);
-    }
-    if (typesort == 4) {
-        //void SelectionSort(int *createmass, size);
-    }
-    if (typesort == 5) {
-        //void MergeSort(int *createmass, size);
-    }
+    //if (typesort == 2) {
+    //    ExchangeSort(ptr, size);
+    //}
+    //if (typesort == 3) {
+    //    InsertionSort(ptr, size);
+    //}
+    //if (typesort == 4) {
+    //    SelectionSort(ptr, size);
+    //}
+    //if (typesort == 5) {
+    //    MergeSort();//пока нет
+    //}
 
     //Вывод отсортированного массива
+    //проверим правильность выполнения
+    for (i = 0; i < size; i++) {
+        printf_s("%d ", Mass[i]);//массив не вывести, выведем каждый элемент
+    }
+    ptr = NULL;//освобождаем память??
 }
 
 //int *createmass(void){//для динамических списков

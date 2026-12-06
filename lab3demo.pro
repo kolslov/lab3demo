@@ -5,7 +5,7 @@ CONFIG -= qt
 
 SOURCES += \
         main.c \
-        sortmass.cpp
+        sortmass.c
 
 HEADERS += \
     sortmass.h
