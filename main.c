@@ -38,10 +38,16 @@ int main()//Функции сортировки динамических спи�
                  "длина диапазона < размера списка");
         return 1;
     }
+    if (size == 1) {
+        srand((unsigned int)time(NULL));
+        int ans = a + rand() % (b - a + 1);
+        printf("%d", ans);
+        return 0;
+    }
 
     //Выбор функции сортировки
     int *ptr = createmass(typeorder, size, a, b);
-    if (ptr){//if createmass != NULL;
+    if (ptr) {//if createmass != NULL; size = 1 - sorted
         if (typesort == 1) {
             SimpleSort(ptr, size);
             //при вызове функции ее и тип аргументов не указывать!
@@ -49,12 +55,12 @@ int main()//Функции сортировки динамических спи�
         if (typesort == 2) {
             ExchangeSort(ptr, size);
         }
-        //if (typesort == 3) {
-        //    InsertionSort(ptr, size);
-        //}
-        //if (typesort == 4) {
-        //    SelectionSort(ptr, size);
-        //}
+        if (typesort == 3) {
+            InsertionSort(ptr, size);//
+        }
+        if (typesort == 4) {
+            SelectionSort(ptr, size);//
+        }
         //if (typesort == 5) {
         //    MergeSort();//пока нет
         //}
