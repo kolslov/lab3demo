@@ -51,7 +51,7 @@ int main()//Функции сортировки динамических спи�
 
     //Выбор функции сортировки
     int *ptr = createmass(typeorder, size, a, b);
-    if (ptr) {//if createmass != NULL; size = 1 - sorted
+    if (ptr) {//(if createmass != NULL; size = 1 - sorted)
         if (typesort == 1) {
             SimpleSort(ptr, size);
             //при вызове функции ее и тип аргументов не указывать!
@@ -65,9 +65,9 @@ int main()//Функции сортировки динамических спи�
         if (typesort == 4) {
             SelectionSort(ptr, size);//
         }
-        //if (typesort == 5) {
-        //    MergeSort();//пока нет
-        //}
+        if (typesort == 5) {
+            MergeSort(ptr, size);
+        }
     }
     else {
         printf("Не может найти упорядоченный участок памяти для заданного кол-ва байт");
@@ -108,7 +108,7 @@ int *createmass(int order, size_t N, int A, int B)//для динамическ�
                     A = *pa + 1;
                 }
                 else {
-                    *pa = A; A++;//*pa обращается к новой ра равной нулю по умолчанию
+                    *pa = A; A++;
                 }
                 --N;
             }
@@ -124,7 +124,7 @@ int *createmass(int order, size_t N, int A, int B)//для динамическ�
                     B = *pa - 1;
                     //b> = a --> b - a = 0 --> .. + 1 = 1-->..
                     //остаток от деления вернет число в разницу макс и мин начиная с 0.
-                    //мин + вернет в настоящий диапазон
+                    //max + вернет в настоящий диапазон
                 }
                 else {
                     *pa = B; --B;
