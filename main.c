@@ -13,21 +13,24 @@ int main()//Функции сортировки динамических спи�
     //Ввод пользователем следующих данных
     int size, a, b, typeorder, typesort; //кол-во элементов + диапазон,
     //тип порядка и сортировки
-    printf_s("Write down the size of Mass, num of leftborder(min),\n"
-             "num of right border(max), splitting with Space\n"
-             "(for orderliness and function name too),\n"
-             "length(leftborder,rightborder) <= %d",RAND_MAX, "\n" // RAND_MAX_VAL = 32767
-             "Type number of list orderliness(w/o []):\n"
+    printf_s("Напиши размер массива и минимальное число диапазона,\n"
+             "максимальное число диапазона, разделяя Пробелом\n"
+             "(для типа порядка и сортировки тоже),\n"
+             "длина диапазона <= %d\n",RAND_MAX
+    );// RAND_MAX_VAL = 32767
+    printf_s(
+             "Напиши номер типа упорядоченности (без []):\n"
              "[1] - Упорядоченный\n"
              "[2] - Обратноупорядоченный\n"
              "P.S. 1/2 можно выбрать если длина диапазона >= размера списка\n"
              "[3] - Случайный\n"
-             "Type number of sorting function name(w/o []):\n"
+             "Напиши номер функции сортировки (без []):\n"
              "[1] - S1mpleSort\n"
              "[2] - ExchangeSort\n"
              "[3] - InsertionSort\n"
              "[4] - SelectionSort\n"
-             "[5] - MergeSort\n");
+             "[5] - MergeSort\n"
+    );
     if (scanf_s("%d %d %d %d %d", &size, &a, &b, &typeorder, &typesort) != 5 || size <= 0 || b < a ||
         (b - a + 1) > RAND_MAX || typeorder <= 0 || typeorder > 3 || typesort <= 0 || typesort > 5) {
         printf_s("Incorrect input");
@@ -38,8 +41,9 @@ int main()//Функции сортировки динамических спи�
                  "длина диапазона < размера списка");
         return 1;
     }
+    srand((unsigned int)time(NULL));//далее для
+    //псевдослучайной генерации
     if (size == 1) {//список в 1 символ
-        srand((unsigned int)time(NULL));
         int ans = a + rand() % (b - a + 1);
         printf("%d", ans);
         return 0;
@@ -93,7 +97,6 @@ int *createmass(int order, size_t N, int A, int B)//для динамическ�
         //беззнаковое целое от нынешнего времени (если раньше 1970 года то отрицательное) 0 -> 2**32-1
         //Сигнатура функции — void srand(unsigned int seed)
         //далее создаст rand от 0 -> RAND_MAX
-        srand((unsigned int)time(NULL));
         int *crmfirstadrs = pa;
         int *crmlastadrs = pa + N;
 
@@ -105,7 +108,7 @@ int *createmass(int order, size_t N, int A, int B)//для динамическ�
                     A = *pa + 1;
                 }
                 else {
-                    *pa = *pa + 1;
+                    *pa = A; A++;//*pa обращается к новой ра равной нулю по умолчанию
                 }
                 --N;
             }
@@ -117,14 +120,14 @@ int *createmass(int order, size_t N, int A, int B)//для динамическ�
                 //приведем случайное число в границы выбранные пользователем
                 //найдем остаток от деления на A+B-1
                 if (N != (B - A + 1)) {
-                    *pa = A + (N - 1) + rand() % (B - A + 1);//rand >=0,может быть ноль и -1. %(1-->..).
+                    *pa = B - rand() % (B - A + 1 - (N - 1));//rand >=0,может быть ноль и -1. %(1-->..).
                     B = *pa - 1;
                     //b> = a --> b - a = 0 --> .. + 1 = 1-->..
                     //остаток от деления вернет число в разницу макс и мин начиная с 0.
                     //мин + вернет в настоящий диапазон
                 }
                 else {
-                    *pa = *pa - 1;
+                    *pa = B; --B;
                 }
                 --N;
             }
