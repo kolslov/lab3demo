@@ -52,6 +52,7 @@ int main()//Функции сортировки динамических спи�
     //Выбор функции сортировки
     int *ptr = createmass(typeorder, size, a, b);
     if (ptr) {//(if createmass != NULL; size = 1 - sorted)
+        clock_t start = clock();
         if (typesort == 1) {
             SimpleSort(ptr, size);
             //при вызове функции ее и тип аргументов не указывать!
@@ -68,6 +69,11 @@ int main()//Функции сортировки динамических спи�
         if (typesort == 5) {
             MergeSort(ptr, size);
         }
+        clock_t end = clock();
+        double elapsed_ms = ((double)(end - start) / CLOCKS_PER_SEC) * 1000.0;
+        //CLOCKS_PER_SEC это константа из <time.h>, которая говорит, сколько тиков помещается в одной секунде
+        double elapsed_sec = (double)(end - start) / CLOCKS_PER_SEC;
+        printf_s("\nВремя сортировки: %.3f мс (%.6f с)\n", elapsed_ms, elapsed_sec);
     }
     else {
         printf("Не может найти упорядоченный участок памяти для заданного кол-ва байт");
