@@ -52,6 +52,8 @@ README.md      Документация проекта
 Откройте файл lab3demo.pro в Qt Creator.
 Выберите комплект сборки (Desktop MSVC или MinGW) и конфигурацию (Release рекомендуется для замеров на больших массивах).
 Соберите проект (Ctrl + B) и запустите (Ctrl + R).
+Запуск через консоль chcp 65001 && "C:\Users\{User_Name}\Documents\lab3\build\Desktop_Qt_6_12_1_MinGW_64_bit\debug\lab3demo.exe"
+
 
 - Формат ввода и пример работы
 Программа ожидает 5 целых чисел, разделённых пробелом:
